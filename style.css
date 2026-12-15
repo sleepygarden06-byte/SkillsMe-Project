@@ -1,7 +1,4 @@
 
-/* ==========================
-   1. CSS VARIABLES
-========================== */
 
 :root {
     --primary: #2685c5;
@@ -12,9 +9,6 @@
     --shadow: 0 8px 25px rgba(35, 91, 130, 0.12);
 }
 
-/* ==========================
-   2. GENERAL STYLING
-========================== */
 
 * {
     box-sizing: border-box;
@@ -28,10 +22,6 @@ body {
     color: var(--text);
     min-height: 100vh;
 }
-
-/* ==========================
-   3. HEADER
-========================== */
 
 header {
     text-align: center;
