@@ -330,3 +330,11 @@ body::after {
     z-index: -1;
     pointer-events: none;
 }
+
+#forecast-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
