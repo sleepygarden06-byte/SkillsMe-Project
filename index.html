@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 
 <body>
@@ -19,64 +20,29 @@
             <button type="submit">Search</button>
         </form>
     </section>
-    <section>
-        <h2>Goose Creek, South Carolina.</h2>
-        <p class="temp">72°F.</p>
-        <p>☀️</p>
-        <p>Wind: 8 km/h</p>
-        <p>Humidity: 45%</p>
-    </section>
-    <section class="forecast">
-        <h2>7-Day Forecast</h2>
-        <div class="forecast-card">
-            <p class="day">Monday</p>
-            <p class="icon">⛅</p>
-            <p class="high">Highest: 78</p>
-            <p class="low">Lowest: 45</p>
-        </div>
+    
+   <section>
+    <h2 id="city">Goose Creek</h2>
 
-    <div class="forecast-card">
-        <p class="day">Tuesday</p>
-        <p class="icon">🌧️</p>
-        <p class="high">Highest: 75</p>
-        <p class="low">Lowest: 52</p>
-    </div>
+    <p class="temp" id="current-temp">18°C</p>
 
-    <div class="forecast-card">
-        <p class="day">Wednesday</p>
-        <p class="icon">☀️</p>
-        <p class="high">Highest: 82</p>
-        <p class="low">Lowest: 58</p>
-    </div>
+    <p id="condition">☀️ Sunny</p>
 
-    <div class="forecast-card">
-        <p class="day">Thursday</p>
-        <p class="icon">⛅</p>
-        <p class="high">Highest: 79</p>
-        <p class="low">Lowest: 55</p>
-    </div>
+    <p>Wind: <span id="wind">12 km/h</span></p>
 
-    <div class="forecast-card">
-        <p class="day">Friday</p>
-        <p class="icon">🌤️</p>
-        <p class="high">Highest: 85</p>
-        <p class="low">Lowest: 62</p>
-    </div>
+    <p>Humidity: <span id="humidity">65%</span></p>
 
-    <div class="forecast-card">
-        <p class="day">Saturday</p>
-        <p class="icon">🌧️</p>
-        <p class="high">Highest: 73</p>
-        <p class="low">Lowest: 54</p>
+    <div class="temperature-toggle">
+        <button id="celsius-btn">°C</button>
+        <button id="fahrenheit-btn">°F</button>
     </div>
+</section>
+       <section class="forecast">
+    <h2>7-Day Forecast</h2>
 
-    <div class="forecast-card">
-        <p class="day">Sunday</p>
-        <p class="icon">☀️</p>
-        <p class="high">Highest: 80</p>
-        <p class="low">Lowest: 60</p>
-    </div>
-    </section>
- </main>
+    <div id="forecast-container"></div>
+</section>
+</main>
+    <script src="script.js" defer></script>
 </body>
 </html>
