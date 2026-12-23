@@ -1,3 +1,323 @@
+/* ==========================
+   3. HEADER
+========================== */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 42px;
+    color: var(--dark-blue);
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+/* ==========================
+   4. MAIN CONTAINER
+========================== */
+
+main {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* ==========================
+   5. SEARCH BAR
+========================== */
+
+form {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+input {
+    width: 300px;
+    padding: 14px 18px;
+    border: 2px solid transparent;
+    border-radius: 30px;
+    background: white;
+    font-size: 15px;
+    outline: none;
+    box-shadow: var(--shadow);
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   6. CURRENT WEATHER
+========================== */
+
+main > section:nth-child(2) {
+    background: linear-gradient(135deg, #ffffff, #e6f5ff);
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow);
+}
+
+main > section:nth-child(2) h2 {
+    color: var(--dark-blue);
+    font-size: 25px;
+}
+
+.temp {
+    font-size: 65px;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 15px 0;
+}
+
+/* ==========================
+   7. FORECAST SECTION
+========================== */
+
+.forecast {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.forecast h2 {
+    width: 100%;
+    text-align: center;
+    color: var(--dark-blue);
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+/* ==========================
+   8. FORECAST CARDS
+========================== */
+
+.forecast-card {
+    background: var(--white);
+    flex: 1 1 120px;
+    padding: 22px 12px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(35, 91, 130, 0.2);
+}
+
+.day {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--dark-blue);
+}
+
+.icon {
+    font-size: 35px;
+    margin: 18px 0;
+}
+
+.high {
+    color: #e0784b;
+    font-weight: bold;
+}
+
+.low {
+    color: #6b9dbd;
+}
+
+/* ==========================
+   9. MOBILE RESPONSIVENESS
+========================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input,
+    button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .forecast-card {
+        flex: 1 1 130px;
+    }
+
+    .temp {
+        font-size: 50px;
+    }
+}
+
+
+/* ==========================
+   10. ANIMATIONS
+========================== */
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Floating weather icons */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Animate current weather card */
+main > section:nth-child(2) {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Animate forecast cards */
+.forecast-card {
+    animation: fadeIn 0.8s ease-out backwards;
+}
+
+/* Stagger the forecast card animations */
+.forecast-card:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.forecast-card:nth-of-type(3) {
+    animation-delay: 0.2s;
+}
+
+.forecast-card:nth-of-type(4) {
+    animation-delay: 0.3s;
+}
+
+.forecast-card:nth-of-type(5) {
+    animation-delay: 0.4s;
+}
+
+.forecast-card:nth-of-type(6) {
+    animation-delay: 0.5s;
+}
+
+.forecast-card:nth-of-type(7) {
+    animation-delay: 0.6s;
+}
+
+.forecast-card:nth-of-type(8) {
+    animation-delay: 0.7s;
+}
+
+
+.icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+
+/* ANIMATED SUN */
+
+@keyframes sunGlow {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+body::before {
+    content: "☀️";
+    position: fixed;
+    top: 100px;
+    right: 8%;
+    font-size: 90px;
+    animation: sunGlow 4s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+
+/* FLOATING CLOUDS */
+
+@keyframes cloudDrift {
+    0% {
+        transform: translateX(-20px);
+    }
+
+    50% {
+        transform: translateX(30px);
+    }
+
+    100% {
+        transform: translateX(-20px);
+    }
+}
+
+body::after {
+    content: "☁️";
+    position: fixed;
+    left: 8%;
+    top: 180px;
+    font-size: 85px;
+    animation: cloudDrift 8s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#forecast-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+}
+
 
 #loading {
     text-align: center;
