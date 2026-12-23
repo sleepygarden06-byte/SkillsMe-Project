@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,44 +6,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
-    
 </head>
 
 <body>
- <header>
-     <h1>The Weather</h1>
- </header> 
- 
- <main>
-    <section>
-        <form>
-            <input type="text" label="Search an city" aria-label="Enter city name">
-            <button type="submit">Search</button>
-        </form>
-    </section>
-    
-   <section>
-    <h2 id="city">Goose Creek</h2>
+    <header>
+        <h1>The Weather</h1>
+    </header>
 
-    <p class="temp" id="current-temp">18°C</p>
+    <main>
+        <section>
+            <form id="search-form">
+                <input
+                    type="text"
+                    id="city-input"
+                    placeholder="Search a city"
+                    aria-label="Enter city name"
+                    required
+                >
+                <button type="submit" id="search-btn">Search</button>
+            </form>
 
-    <p id="condition">☀️ Sunny</p>
+            <p id="loading" hidden>Loading...</p>
+            <p id="error-message" role="alert" hidden></p>
+        </section>
 
-    <p>Wind: <span id="wind">12 km/h</span></p>
+        <section>
+            <h2 id="city">Goose Creek</h2>
 
-    <p>Humidity: <span id="humidity">65%</span></p>
+            <p class="temp" id="current-temp">18°C</p>
 
-    <div class="temperature-toggle">
-        <button id="celsius-btn">°C</button>
-        <button id="fahrenheit-btn">°F</button>
-    </div>
-</section>
-       <section class="forecast">
-    <h2>7-Day Forecast</h2>
+            <p id="condition">☀️ Sunny</p>
 
-    <div id="forecast-container"></div>
-</section>
-</main>
+            <p>Wind: <span id="wind">12 km/h</span></p>
+
+            <p>Humidity: <span id="humidity">65%</span></p>
+
+            <div class="temperature-toggle">
+                <button type="button" id="celsius-btn">°C</button>
+                <button type="button" id="fahrenheit-btn">°F</button>
+            </div>
+        </section>
+
+        <section class="forecast">
+            <h2>7-Day Forecast</h2>
+            <div id="forecast-container"></div>
+        </section>
+    </main>
     <script src="script.js" defer></script>
 </body>
 </html>
