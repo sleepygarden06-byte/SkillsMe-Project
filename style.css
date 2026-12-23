@@ -1,6 +1,25 @@
-/* ==========================
-   3. HEADER
-========================== */
+
+:root {
+    --primary: #2685c5;
+    --dark-blue: #174c75;
+    --light-blue: #e5f4ff;
+    --white: #ffffff;
+    --text: #34495e;
+    --shadow: 0 8px 25px rgba(35, 91, 130, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #d9efff, #f4faff, #c5e5fa);
+    color: var(--text);
+    min-height: 100vh;
+}
 
 header {
     text-align: center;
@@ -14,18 +33,10 @@ h1 {
     margin: 0;
 }
 
-/* ==========================
-   4. MAIN CONTAINER
-========================== */
-
 main {
     max-width: 1150px;
     margin: 0 auto;
 }
-
-/* ==========================
-   5. SEARCH BAR
-========================== */
 
 form {
     display: flex;
@@ -66,10 +77,6 @@ button:hover {
     transform: translateY(-2px);
 }
 
-/* ==========================
-   6. CURRENT WEATHER
-========================== */
-
 main > section:nth-child(2) {
     background: linear-gradient(135deg, #ffffff, #e6f5ff);
     padding: 35px;
@@ -77,6 +84,7 @@ main > section:nth-child(2) {
     text-align: center;
     margin-bottom: 35px;
     box-shadow: var(--shadow);
+    animation: fadeIn 1s ease-out;
 }
 
 main > section:nth-child(2) h2 {
@@ -90,10 +98,6 @@ main > section:nth-child(2) h2 {
     color: var(--primary);
     margin: 15px 0;
 }
-
-/* ==========================
-   7. FORECAST SECTION
-========================== */
 
 .forecast {
     display: flex;
@@ -110,10 +114,6 @@ main > section:nth-child(2) h2 {
     margin-bottom: 10px;
 }
 
-/* ==========================
-   8. FORECAST CARDS
-========================== */
-
 .forecast-card {
     background: var(--white);
     flex: 1 1 120px;
@@ -122,6 +122,7 @@ main > section:nth-child(2) h2 {
     text-align: center;
     box-shadow: var(--shadow);
     transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeIn 0.8s ease-out backwards;
 }
 
 .forecast-card:hover {
@@ -138,6 +139,7 @@ main > section:nth-child(2) h2 {
 .icon {
     font-size: 35px;
     margin: 18px 0;
+    animation: float 3s ease-in-out infinite;
 }
 
 .high {
@@ -149,80 +151,6 @@ main > section:nth-child(2) h2 {
     color: #6b9dbd;
 }
 
-/* ==========================
-   9. MOBILE RESPONSIVENESS
-========================== */
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 20px 12px;
-    }
-
-    h1 {
-        font-size: 32px;
-    }
-
-    form {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    input,
-    button {
-        width: 100%;
-        max-width: 350px;
-    }
-
-    .forecast-card {
-        flex: 1 1 130px;
-    }
-
-    .temp {
-        font-size: 50px;
-    }
-}
-
-
-/* ==========================
-   10. ANIMATIONS
-========================== */
-
-/* Fade-in animation */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Floating weather icons */
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-10px);
-    }
-}
-
-/* Animate current weather card */
-main > section:nth-child(2) {
-    animation: fadeIn 1s ease-out;
-}
-
-/* Animate forecast cards */
-.forecast-card {
-    animation: fadeIn 0.8s ease-out backwards;
-}
-
-/* Stagger the forecast card animations */
 .forecast-card:nth-of-type(2) {
     animation-delay: 0.1s;
 }
@@ -251,13 +179,27 @@ main > section:nth-child(2) {
     animation-delay: 0.7s;
 }
 
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
 
-.icon {
-    animation: float 3s ease-in-out infinite;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
 
-/* ANIMATED SUN */
+    50% {
+        transform: translateY(-10px);
+    }
+}
 
 @keyframes sunGlow {
     0%, 100% {
@@ -281,9 +223,6 @@ body::before {
     z-index: -1;
     pointer-events: none;
 }
-
-
-/* FLOATING CLOUDS */
 
 @keyframes cloudDrift {
     0% {
@@ -318,7 +257,6 @@ body::after {
     width: 100%;
 }
 
-
 #loading {
     text-align: center;
     color: var(--dark-blue);
@@ -343,14 +281,6 @@ button:disabled {
     transform: none;
 }
 
-#forecast-container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    width: 100%;
-}
-
 .temperature-toggle {
     display: flex;
     justify-content: center;
@@ -363,4 +293,33 @@ button:disabled {
 
 .temperature-toggle button:focus {
     background: var(--dark-blue);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    form {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    input,
+    form button {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .forecast-card {
+        flex: 1 1 130px;
+    }
+
+    .temp {
+        font-size: 50px;
+    }
 }
