@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check current weather and a seven-day forecast for your favorite cities.">
     <title>Weather Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -21,17 +21,21 @@
                     id="city-input"
                     placeholder="Search a city"
                     aria-label="Enter city name"
+                    autocomplete="off"
                     required
                 >
                 <button type="submit" id="search-btn">Search</button>
             </form>
 
-            <p id="loading" hidden>Loading...</p>
+            <p id="loading" role="status" aria-live="polite" hidden>Loading...</p>
             <p id="error-message" role="alert" hidden></p>
         </section>
 
         <section>
-            <h2 id="city">Goose Creek</h2>
+            <div class="city-heading">
+                <h2 id="city">Goose Creek</h2>
+                <button type="button" id="save-city-btn" disabled>☆ Save city</button>
+            </div>
 
             <p class="temp" id="current-temp">18°C</p>
 
@@ -42,9 +46,17 @@
             <p>Humidity: <span id="humidity">65%</span></p>
 
             <div class="temperature-toggle">
-                <button type="button" id="celsius-btn">°C</button>
-                <button type="button" id="fahrenheit-btn">°F</button>
+                <button type="button" id="celsius-btn" aria-pressed="true">°C</button>
+                <button type="button" id="fahrenheit-btn" aria-pressed="false">°F</button>
             </div>
+        </section>
+
+        <section class="favorites-section">
+            <h2>Favorite Cities ⭐</h2>
+            <div id="favorites-container" aria-label="Saved favorite cities">
+                <p id="favorites-empty">No favorite cities saved yet.</p>
+            </div>
+            <p id="favorites-message" role="status" aria-live="polite"></p>
         </section>
 
         <section class="forecast">

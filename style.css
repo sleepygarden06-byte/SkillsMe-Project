@@ -47,6 +47,7 @@ form {
 
 input {
     width: 300px;
+    max-width: 100%;
     padding: 14px 18px;
     border: 2px solid transparent;
     border-radius: 30px;
@@ -72,9 +73,15 @@ button {
     transition: 0.3s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     background: var(--dark-blue);
     transform: translateY(-2px);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #e0784b;
+    outline-offset: 3px;
 }
 
 main > section:nth-child(2) {
@@ -90,6 +97,28 @@ main > section:nth-child(2) {
 main > section:nth-child(2) h2 {
     color: var(--dark-blue);
     font-size: 25px;
+}
+
+.city-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.city-heading h2 {
+    margin: 0;
+}
+
+#save-city-btn {
+    padding: 10px 17px;
+    font-size: 13px;
+    background: var(--primary);
+}
+
+#save-city-btn:hover:not(:disabled) {
+    background: var(--dark-blue);
 }
 
 .temp {
@@ -291,8 +320,94 @@ button:disabled {
     min-width: 60px;
 }
 
-.temperature-toggle button:focus {
+.temperature-toggle button:focus-visible {
+    outline: 3px solid #e0784b;
+    outline-offset: 3px;
+}
+
+.temperature-toggle button.active {
     background: var(--dark-blue);
+}
+
+.favorites-section {
+    background: linear-gradient(135deg, #ffffff, #e6f5ff);
+    padding: 22px;
+    border-radius: 22px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 1s ease-out;
+}
+
+.favorites-section h2 {
+    color: var(--dark-blue);
+    font-size: 22px;
+    text-align: center;
+    margin: 0 0 18px;
+}
+
+#favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+#favorites-empty {
+    color: #6b9dbd;
+    text-align: center;
+    margin: 5px 0;
+}
+
+.favorite-chip {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: white;
+    border: 1px solid #b9d9ef;
+    border-radius: 30px;
+    box-shadow: var(--shadow);
+}
+
+.favorite-city {
+    padding: 10px 15px;
+    border-radius: 30px 0 0 30px;
+    background: white;
+    color: var(--dark-blue);
+    font-size: 14px;
+}
+
+.favorite-city:hover:not(:disabled) {
+    background: var(--light-blue);
+    color: var(--dark-blue);
+    transform: none;
+}
+
+.remove-favorite {
+    padding: 8px 12px;
+    border-radius: 0 30px 30px 0;
+    background: #f4faff;
+    color: #d05b5b;
+    font-size: 20px;
+    line-height: 1;
+    border-left: 1px solid #dcecf7;
+}
+
+.remove-favorite:hover:not(:disabled) {
+    background: #ffe8e6;
+    color: #b52e2e;
+    transform: none;
+}
+
+#favorites-message {
+    min-height: 18px;
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--dark-blue);
+    font-size: 14px;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @media (max-width: 600px) {
@@ -315,11 +430,87 @@ button:disabled {
         max-width: 350px;
     }
 
+    main > section:nth-child(2) {
+        padding: 25px 15px;
+    }
+
+    .city-heading {
+        gap: 10px;
+    }
+
+    .city-heading h2 {
+        font-size: 22px;
+    }
+
+    #save-city-btn {
+        padding: 10px 15px;
+    }
+
     .forecast-card {
         flex: 1 1 130px;
     }
 
     .temp {
         font-size: 50px;
+    }
+
+    .favorites-section {
+        padding: 20px 14px;
+    }
+
+    body::before {
+        right: 3%;
+        font-size: 55px;
+    }
+
+    body::after {
+        left: 3%;
+        font-size: 55px;
+    }
+}
+
+@media (max-width: 400px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    main > section:nth-child(2) {
+        padding: 22px 12px;
+    }
+
+    .city-heading {
+        flex-direction: column;
+    }
+
+    .temp {
+        font-size: 46px;
+    }
+
+    .forecast-card {
+        flex: 1 1 125px;
+    }
+
+    .favorites-section h2 {
+        font-size: 20px;
+    }
+
+    .favorite-city {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }
