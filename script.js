@@ -315,11 +315,15 @@ function updateSaveButton() {
 
 function renderFavorites() {
     const container = document.getElementById("favorites-container");
-    const emptyMessage = document.getElementById("favorites-empty");
 
     container.replaceChildren();
 
-    emptyMessage.hidden = favoriteCities.length > 0;
+    if (favoriteCities.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.id = "favorites-empty";
+        emptyMessage.textContent = "No favorite cities saved yet.";
+        container.appendChild(emptyMessage);
+    }
 
     favoriteCities.forEach(function(city, index) {
         const chip = document.createElement("div");
